@@ -1096,7 +1096,7 @@ export default function Landing() {
         <Link href={CAC_POST.href} className="lp-win">
           <span className="mk-wrap" style={S('display:block')}>
             <span className="lp-win-t">We won the 2026 Congressional App Challenge</span>
-            <span className="lp-win-s">Winner in Indiana’s 7th Congressional District. <u>Read the announcement</u></span>
+            <span className="lp-win-s"><u>Read the announcement</u></span>
           </span>
         </Link>
         <div className="mk-wrap">
