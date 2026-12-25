@@ -25,7 +25,7 @@ export const metadata = {
   metadataBase: new URL('https://www.volunteeruapp.com'),
   title: 'VolunteerU, volunteer opportunities and nonprofits near you',
   description:
-    'A free volunteering app for students 13 and up, made by a high school student in the Indianapolis area. Search opportunities and nonprofits across Indianapolis and central Indiana, sign up for shifts, and log hours that organizers confirm in the app.',
+    'A free volunteering app for students 13 and up, made by a team of high school students in the Indianapolis area. Search opportunities and nonprofits across Indianapolis and central Indiana, sign up for shifts, and log hours that organizers confirm in the app.',
   applicationName: 'VolunteerU',
   // Favicon + Apple touch icon come from app/icon.png and app/apple-icon.png
   // (Next.js file conventions), so the browser tab / home-screen icon is the

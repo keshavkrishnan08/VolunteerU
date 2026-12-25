@@ -28,6 +28,7 @@ import { cityOf, stateName, useNearestFirst } from '../WebNonprofits.jsx';
 import NearYou from '../NearYou.jsx';
 import { useLocation, usePlace, resolvePlace, areaOf, pointOf, milesLabel } from '../../lib/location.js';
 import { setPref } from '../../lib/db.js';
+import { CAC_POST } from '../../lib/posts.js';
 
 const PAGE = 6; // rows per "page" of the list under the grid
 const GRID_COLS = 4; // .lp-grid columns at desktop width
@@ -138,6 +139,19 @@ const CAUSE_ORDER = ['Environment', 'Education', 'Human services', 'Youth', 'Hea
 const NEARBY_RE = /\b(indiana|carmel|fishers|westfield|noblesville|zionsville|greenwood|lawrence|speedway|beech grove|avon|plainfield|brownsburg|hamilton county|marion county)\b|,\s*in\b/i;
 
 const LANDING_CSS = `
+.lp-win { display:block; padding:22px 0 24px; background:${C.ink}; color:#fff; text-align:center; }
+.lp-win-t { display:block; font:700 30px/1.12 ${F.display}; letter-spacing:-0.025em; text-wrap:balance; }
+.lp-win-s { display:block; margin-top:8px; font:400 16px/1.4 ${F.body}; color:rgba(255,255,255,.86); }
+.lp-win-s u { color:#fff; font-weight:600; text-underline-offset:3px; text-decoration-thickness:1px; white-space:nowrap; }
+.lp-win:focus-visible { outline:2px solid #fff; outline-offset:-6px; }
+.lp-win + .mk-wrap .lp-hero { margin-top:24px; }
+@media (hover:hover) { .lp-win:hover u { text-decoration-thickness:2px; } }
+@media (max-width: 719px) {
+  .lp-win { padding:16px 0 18px; }
+  .lp-win-t { font-size:22px; }
+  .lp-win-s { font-size:15px; margin-top:6px; }
+  .lp-win + .mk-wrap .lp-hero { margin-top:16px; }
+}
 .lp-hero { position:relative; height:580px; margin-top:8px; }
 .lp-hero-img { position:absolute; inset:0; border-radius:24px; overflow:hidden; background:${C.ink}; }
 .lp-hero-img img { width:100%; height:100%; object-fit:cover; object-position:50% 30%; display:block; }
@@ -1079,6 +1093,12 @@ export default function Landing() {
       <MarketingHeader />
 
       <main id="vu-main" tabIndex={-1} style={S('outline:none')}>
+        <Link href={CAC_POST.href} className="lp-win">
+          <span className="mk-wrap" style={S('display:block')}>
+            <span className="lp-win-t">We won the 2026 Congressional App Challenge</span>
+            <span className="lp-win-s">Winner in Indiana’s 7th Congressional District. <u>Read the announcement</u></span>
+          </span>
+        </Link>
         <div className="mk-wrap">
         <section id="search" className="lp-hero" aria-labelledby="lp-hero-h" style={S('scroll-margin-top:92px')}>
           <div className="lp-hero-img">

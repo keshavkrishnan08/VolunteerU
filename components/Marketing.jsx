@@ -233,6 +233,7 @@ export function MarketingFooter() {
     { label: 'Student projects', href: links.projects },
     { label: 'How it works', href: '/#how-it-works' },
     { label: 'For schools', href: '/schools' },
+    { label: 'Blog', href: '/blog' },
     { label: 'Safety', href: '/safety' },
     { label: 'Privacy', href: '/privacy' },
   ];
